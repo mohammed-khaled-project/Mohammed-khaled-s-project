@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطور الحواسيب وكفاءة الطاقة | مشروع البكالوريا</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif;scroll-behavior:smooth}
+body{background:#060913;color:#e2e8f0;line-height:1.8}
+header{background:#0f172a;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0ea5e9;position:sticky;top:0;z-index:100}
+header h1{font-size:18px;color:#38bdf8}
+nav ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:bold;padding:5px 10px;border-radius:6px;background:#1e293b}
+nav a:hover{background:#0ea5e9;color:#060913}
+.hero{background:linear-gradient(135deg,#0f172a,#1e1b4b);text-align:center;padding:55px 20px;border-bottom:1px solid #1e293b}
+.tag{background:rgba(14,165,233,0.15);color:#38bdf8;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:bold}
+.hero h2{font-size:26px;margin:15px 0 10px;color:#fff}
+.hero p{font-size:15px;max-width:680px;margin:0 auto 20px;color:#94a3b8}
+.btn{background:#0ea5e9;color:#060913;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px;border:none;cursor:pointer;display:inline-block}
+.container{max-width:950px;margin:40px auto;padding:0 16px}
+.sec-title{text-align:center;font-size:23px;color:#38bdf8;margin-bottom:8px}
+.sec-sub{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:28px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:#0f172a;border:1px solid #1e293b;padding:16px;border-radius:10px;text-align:center}
+.stat h4{color:#38bdf8;font-size:21px;margin-bottom:4px}
+.stat p{color:#94a3b8;font-size:13px}
+.timeline{position:relative;padding-right:22px;border-right:3px solid #0ea5e9}
+.era{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:18px;margin-bottom:22px;position:relative}
+.era::before{content:'';position:absolute;right:-31px;top:22px;width:14px;height:14px;background:#38bdf8;border-radius:50%;border:3px solid #060913}
+.era-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:10px}
+.era-top h3{font-size:18px;color:#fff}
+.badge{background:#1e293b;color:#38bdf8;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.box{background:#060913;padding:12px;border-radius:8px;border:1px solid #1e293b}
+.box h4{color:#38bdf8;font-size:14px;margin-bottom:5px}
+.box ul{margin-right:18px;font-size:13px;color:#cbd5e1}
+.energy{background:rgba(16,185,129,0.12);border-right:4px solid #10b981;padding:10px 12px;border-radius:6px;margin-top:12px;color:#6ee7b7;font-size:13px}
+.table-wrap{overflow-x:auto;background:#0f172a;border-radius:10px;border:1px solid #1e293b}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px;text-align:right;border-bottom:1px solid #1e293b;font-size:13px}
+th{background:#1e293b;color:#38bdf8}
+.sim{background:#0f172a;border:1px solid #6366f1;border-radius:12px;padding:22px;text-align:center}
+select{background:#060913;color:#fff;padding:10px;border-radius:8px;border:1px solid #38bdf8;font-size:14px;margin:10px 5px}
+.out{background:#060913;padding:14px;border-radius:8px;border:1px solid #1e293b;margin-top:12px;display:none}
+.out h4{color:#4ade80;font-size:16px;margin-bottom:4px}
+.out p{color:#cbd5e1;font-size:13px}
+footer{background:#03050a;text-align:center;padding:18px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:45px}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>⚡ حوسبة المستقبل</h1>
+    <nav>
+        <ul>
+            <li><a href="#overview">نظرة عامة</a></li>
+            <li><a href="#timeline">المخطط الزمني</a></li>
+            <li><a href="#comparison">جدول الطاقة</a></li>
+            <li><a href="#simulator">المحاكي</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <span class="tag">مشروع مادة البرمجة والذكاء الاصطناعي • الصف الثاني الثانوي</span>
+    <h2>تطور مراحل الحواسيب وكفاءة الطاقة (1940 - اليوم)</h2>
+    <p>دراسة منظمة توضح التحول الهندسي للحواسيب عبر أربعة أجيال رئيسية، وكيف أدى تصغير المكونات الإلكترونية إلى توفير الطاقة بملايين الأضعاف لكل عملية حسابية.</p>
+    <a href="#timeline" class="btn">استكشف المخطط الزمني</a>
+</section>
+
+<section class="container" id="overview">
+    <h2 class="sec-title">📌 نظرة عامة بالأرقام</h2>
+    <p class="sec-sub">مؤشرات توضح الفارق الهائل بين حواسيب الأربعينيات وحواسيب اليوم</p>
+    <div class="grid-4">
+        <div class="stat"><h4>4 أجيال</h4><p>مراحل تطور المكونات الإلكترونية الأساسية</p></div>
+        <div class="stat"><h4>30 طن</h4><p>وزن أول حاسوب إلكتروني (ENIAC)</p></div>
+        <div class="stat"><h4>50 مليون ضعف</h4><p>التحسن في كفاءة استهلاك الطاقة</p></div>
+        <div class="stat"><h4>نانو جول</h4><p>وحدة قياس طاقة العملية في المعالجات الحديثة</p></div>
+    </div>
+</section>
+
+<section class="container" id="timeline">
+    <h2 class="sec-title">⏳ المخطط الزمني المصور لحقبات الحاسوب</h2>
+    <p class="sec-sub">شرح مفصل للتقنية المستخدمة وتغير كفاءة الطاقة في كل مرحلة</p>
+
+    <div class="timeline">
+        <div class="era">
+            <div class="era-top">
+                <h3>💡 الجيل الأول: الصمامات المفرغة (Vacuum Tubes)</h3>
+                <span class="badge">الأربعينيات (1940 - 1956)</span>
+            </div>
+            <p>اعتمدت الحواسيب الأولى مثل <strong>ENIAC</strong> على آلاف الصمامات الزجاجية المفرغة من الهواء للتحكم في الإشارات الكهربائية.</p>
+            <div class="details">
+                <div class="box">
+                    <h4>الخصائص التقنية:</h4>
+                    <ul>
+                        <li>حجم عملاق يشغل غرفاً كاملة.</li>
+                        <li>استخدام البطاقات المثقبة لإدخال البيانات.</li>
+                        <li>سرعة بطيئة تُقاس بالمللي ثانية.</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>تحديات الطاقة والحرارة:</h4>
+                    <ul>
+                        <li>تعمل بتسخين فتيل معدني كالمصابيح.</li>
+                        <li>تولد حرارة هائلة تتطلب تبريداً ضخماً.</li>
+                        <li>احتراق الصمامات بشكل متكرر.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="energy"><strong>⚡ بيانات الطاقة:</strong> يستهلك الجهاز نحو <strong>150 كيلوواط</strong>، وتستهلك العملية الحسابية الواحدة حوالي <strong>50 ملي جول (0.05 جول)</strong>.</div>
+        </div>
+
+        <div class="era">
+            <div class="era-top">
+                <h3>🔌 الجيل الثاني: الترانزستور (Transistors)</h3>
+                <span class="badge">الخمسينيات والستينيات (1956 - 1963)</span>
+            </div>
+            <p>حل الترانزستور المصنوع من أشباه الموصلات محل الصمامات المفرغة الضخمة بكفاءة وموثوقية أعلى.</p>
+            <div class="details">
+                <div class="box">
+                    <h4>الخصائص التقنية:</h4>
+                    <ul>
+                        <li>انخفاض الحجم من غرفة إلى خزانة.</li>
+                        <li>زيادة السرعة وعمر التشغيل.</li>
+                        <li>ظهور لغات البرمجة عالية المستوى.</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>التطور في كفاءة الطاقة:</h4>
+                    <ul>
+                        <li>لا يحتاج إلى تسخين مسبق ليعمل.</li>
+                        <li>انخفاض كبير في الطاقة المهدرة كحرارة.</li>
+                        <li>تحسن الكفاءة بمقدار <strong>100 ضعف</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="energy"><strong>⚡ بيانات الطاقة:</strong> انخفض استهلاك العملية الحسابية الواحدة إلى حوالي <strong>0.5 ملي جول (0.0005 جول)</strong>.</div>
+        </div>
+
+        <div class="era">
+            <div class="era-top">
+                <h3>📟 الجيل الثالث: الدوائر المتكاملة (Integrated Circuits)</h3>
+                <span class="badge">الستينيات والسبعينيات (1964 - 1971)</span>
+            </div>
+            <p>تم دمج مئات الترانزستورات والمقاومات على شريحة سيليكون صغيرة واحدة تُعرف بالدائرة المتكاملة (IC).</p>
+            <div class="details">
+                <div class="box">
+                    <h4>الخصائص التقنية:</h4>
+                    <ul>
+                        <li>ظهور الحواسيب المتوسطة (Minicomputers).</li>
+                        <li>استخدام الشاشة ولوحة المفاتيح.</li>
+                        <li>تشغيل أكثر من برنامج في وقت واحد.</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>التطور في كفاءة الطاقة:</h4>
+                    <ul>
+                        <li>قصر المسافة قلل المقاومة الكهربائية.</li>
+                        <li>انخفاض تكلفة التشغيل واستهلاك الكهرباء.</li>
+                        <li>تحسن الكفاءة بمقدار <strong>5,000 ضعف</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="energy"><strong>⚡ بيانات الطاقة:</strong> وصل استهلاك العملية الحسابية الواحدة إلى حوالي <strong>10 ميكروجول (0.00001 جول)</strong>.</div>
+        </div>
+
+        <div class="era">
+            <div class="era-top">
+                <h3>🧠 الجيل الرابع وحتى اليوم: المعالجات الدقيقة (Microprocessors)</h3>
+                <span class="badge">1971 - اليوم</span>
+            </div>
+            <p>تُجمع اليوم مليارات الترانزستورات بحجم النانومتر على شريحة معالج دقيق واحدة، مما أتاح الهواتف الذكية والذكاء الاصطناعي.</p>
+            <div class="details">
+                <div class="box">
+                    <h4>الخصائص التقنية:</h4>
+                    <ul>
+                        <li>معالجة مليارات العمليات في الثانية.</li>
