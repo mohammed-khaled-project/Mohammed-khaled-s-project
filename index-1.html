@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطور الحواسيب وكفاءة الطاقة | من الأربعينيات حتى اليوم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --accent2: #06b6d4;
+            --light: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gen1: #ef4444;
+            --gen2: #f59e0b;
+            --gen3: #8b5cf6;
+            --gen4: #10b981;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0.8rem;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.2rem 4rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        h2 .icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* Intro Card */
+        .intro-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border-right: 5px solid var(--accent);
+        }
+
+        .intro-card p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 30px;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--gen1), var(--gen2), var(--gen3), var(--gen4));
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-right: 80px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: 18px;
+            top: 20px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px currentColor;
+            z-index: 2;
+        }
+
+        .timeline-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid currentColor;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .gen1 { color: var(--gen1); }
+        .gen2 { color: var(--gen2); }
+        .gen3 { color: var(--gen3); }
+        .gen4 { color: var(--gen4); }
+
+        .timeline-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.3rem;
+            color: inherit;
+        }
+
+        .period {
+            display: inline-block;
+            background: currentColor;
+            color: white !important;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-card p {
+            color: var(--text);
+            margin-bottom: 0.8rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .stat-box {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Energy Comparison */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .comp-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .comp-card.gen1::before { background: var(--gen1); }
+        .comp-card.gen2::before { background: var(--gen2); }
+        .comp-card.gen3::before { background: var(--gen3); }
+        .comp-card.gen4::before { background: var(--gen4); }
+
+        .comp-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .power-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .power-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.5s ease-out;
+        }
+
+        .efficiency-note {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Koomey Law */
+        .koomey-box {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .koomey-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .koomey-box .big-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #38bdf8;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem 1.2rem;
+            text-align: right;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tr:hover {
+            background: #e0f2fe;
+        }
+
+        /* Key Insight */
+        .insight {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 1px solid #6ee7b7;
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .insight .icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .timeline::before {
+                right: 15px;
+            }
+            .timeline-item {
+                padding-right: 55px;
+            }
+            .timeline-dot {
+                right: 5px;
+                width: 22px;
+                height: 22px;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>تطور الحواسيب وكفاءة الطاقة</h1>
+        <p>رحلة من الصمامات المفرغة في الأربعينيات إلى المعالجات الدقيقة الحديثة</p>
+        <div class="badge">مشروع مادة البرمجة والذكاء الاصطناعي</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#intro">المقدمة</a></li>
+            <li><a href="#timeline">الخط الزمني</a></li>
+            <li><a href="#energy">كفاءة الطاقة</a></li>
+            <li><a href="#comparison">مقارنة الأجيال</a></li>
+            <li><a href="#conclusion">الخلاصة</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Introduction -->
+        <section id="intro">
+            <div class="intro-card">
+                <h2><span class="icon">💡</span> لماذا نهتم بكفاءة الطاقة؟</h2>
+                <p>
+                    تطورت الحواسيب بشكل مذهل منذ الأربعينيات. لم يكن التطور فقط في السرعة والحجم، بل كان هناك تحسن هائل في <strong>كفاءة استهلاك الطاقة</strong>. 
+                    كل جيل جديد من التقنيات جعل الحواسيب أصغر وأسرع وأكثر كفاءة في استخدام الكهرباء.
+                </p>
+                <p>
+                    في هذه الصفحة نستعرض مراحل تطور الحواسيب من <strong>الصمامات المفرغة</strong> إلى <strong>الترانزستورات</strong> ثم <strong>الدوائر المتكاملة</strong> وأخيراً <strong>المعالجات الدقيقة</strong>، مع التركيز على كيف تغيرت كفاءة الطاقة في كل مرحلة.
+                </p>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section id="timeline">
+            <h2><span class="icon">📅</span> الخط الزمني لتطور الحواسيب</h2>
+            
+            <div class="timeline">
+                <!-- Generation 1 -->
+                <div class="timeline-item gen1">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>الجيل الأول: الصمامات المفرغة</h3>
+                        <span class="period">1940 – منتصف الخمسينيات</span>
+                        <p>
+                            اعتمدت الحواسيب الأولى على <strong>الصمامات المفرغة (Vacuum Tubes)</strong> كعنصر أساسي في الدوائر الإلكترونية. 
+                            أشهر مثال هو حاسوب <strong>ENIAC</strong> الذي اكتمل عام 1946.
+                        </p>
+                        <p>
+                            كانت هذه الآلات ضخمة الحجم، تولد حرارة هائلة، وتستهلك كميات كبيرة جداً من الكهرباء، وكانت عرضة للأعطال المتكررة.
+                        </p>
+                        <div class="stats">
+                            <div class="stat-box">
+                                <span class="value">~18,000</span>
+                                <span class="label">صمام مفرغ في ENIAC</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">150 كيلوواط</span>
+                                <span class="label">استهلاك الطاقة</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">30 طن</span>
+                                <span class="label">الوزن التقريبي</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">5,000</span>
+                                <span class="label">عملية جمع في الثانية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generation 2 -->
+                <div class="timeline-item gen2">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>الجيل الثاني: الترانزستورات</h3>
+                        <span class="period">منتصف الخمسينيات – منتصف الستينيات</span>
+                        <p>
+                            اخترع الترانزستور في مختبرات بيل عام 1947، وبدأ استخدامه في الحواسيب في أواخر الخمسينيات. 
+                            الترانزستور أصغر بكثير من الصمام المفرغ، وأكثر موثوقية، ويستهلك طاقة أقل بكثير، ويولد حرارة أقل.
+                        </p>
+                        <p>
+                            أدى هذا الانتقال إلى انخفاض كبير في حجم الحواسيب وتكاليف تشغيلها، وارتفاع موثوقيتها بشكل ملحوظ.
+                        </p>
+                        <div class="stats">
+                            <div class="stat-box">
+                                <span class="value">أصغر 100x</span>
+                                <span class="label">تقريباً من الصمامات</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">طاقة أقل</span>
+                                <span class="label">بشكل كبير جداً</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">حرارة أقل</span>
+                                <span class="label">وتبريد أسهل</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">موثوقية أعلى</span>
+                                <span class="label">أعطال أقل بكثير</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generation 3 -->
+                <div class="timeline-item gen3">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>الجيل الثالث: الدوائر المتكاملة</h3>
+                        <span class="period">منتصف الستينيات – أوائل السبعينيات</span>
+                        <p>
+                            تم اختراع الدوائر المتكاملة (Integrated Circuits) بشكل مستقل من قبل جاك كيلبي وروبرت نويس في أواخر الخمسينيات. 
+                            أصبحت آلاف الترانزستورات توضع على شريحة سيليكون واحدة صغيرة.
+                        </p>
+                        <p>
+                            أدى هذا إلى تقليل الحجم والتكلفة والطاقة المستهلكة بشكل كبير، وزيادة السرعة والموثوقية، وظهور الحواسيب الصغيرة (Minicomputers).
+                        </p>
+                        <div class="stats">
+                            <div class="stat-box">
+                                <span class="value">شريحة واحدة</span>
+                                <span class="label">بدل آلاف القطع</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">حجم أصغر</span>
+                                <span class="label">وتكلفة أقل</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">سرعة أعلى</span>
+                                <span class="label">بالنانو ثانية</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">طاقة أقل</span>
+                                <span class="label">من الترانزستورات المنفصلة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generation 4 -->
+                <div class="timeline-item gen4">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3>الجيل الرابع: المعالجات الدقيقة</h3>
+                        <span class="period">1971 – حتى اليوم</span>
+                        <p>
+                            ظهر أول معالج دقيق (Microprocessor) وهو Intel 4004 عام 1971، حيث وضع وحدة المعالجة المركزية بالكامل على شريحة واحدة. 
+                            أدى هذا إلى ثورة الحواسيب الشخصية، ثم الهواتف الذكية، والأجهزة المحمولة.
+                        </p>
+                        <p>
+                            استمرت كفاءة الطاقة في التحسن بشكل هائل بفضل قانون مور وتقنيات التصنيع المتقدمة. اليوم، هاتف ذكي عادي أقوى بملايين المرات من ENIAC ويستهلك طاقة أقل بمئات الآلاف من المرات.
+                        </p>
+                        <div class="stats">
+                            <div class="stat-box">
+                                <span class="value">مليارات</span>
+                                <span class="label">ترانزستور على الشريحة</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">واط قليلة</span>
+                                <span class="label">في الهواتف الذكية</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">ملايير العمليات</span>
+                                <span class="label">في الثانية</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="value">حجم جيب</span>
+                                <span class="label">أو أصغر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Energy Efficiency Section -->
+        <section id="energy">
+            <h2><span class="icon">⚡</span> كيف تغيرت كفاءة الطاقة؟</h2>
+            
+            <div class="koomey-box">
+                <h3>قانون كومي (Koomey's Law)</h3>
+                <p>عدد العمليات الحسابية التي يمكن إجراؤها لكل كيلوواط/ساعة تضاعف تقريباً كل</p>
+                <span class="big-number">1.57 سنة</span>
+                <p>من عام 1946 حتى حوالي 2009 — معدل تحسن مذهل استمر لأكثر من ستة عقود!</p>
+            </div>
+
+            <div class="insight">
+                <div class="icon">🔍</div>
+                <div>
+                    <strong>ملاحظة مهمة:</strong> 
+                    التحسن في كفاءة الطاقة لم يكن فقط نتيجة زيادة سرعة الحواسيب، بل كان مرتبطاً بشكل مباشر بتصغير حجم المكونات الإلكترونية. 
+                    كلما صغر الترانزستور، قل استهلاكه للطاقة، وزادت إمكانية وضع عدد أكبر منه على الشريحة.
+                </div>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem; font-size: 1.3rem;">مقارنة استهلاك الطاقة التقريبي</h3>
+            <div class="comparison-grid">
+                <div class="comp-card gen1">
+                    <h4>ENIAC (1946)</h4>
+                    <div class="power-bar">
+                        <div class="power-fill" style="width: 100%; background: var(--gen1);"></div>
+                    </div>
+                    <div style="font-size: 1.4rem; font-weight: 800; color: var(--gen1);">150,000 واط</div>
+                    <p class="efficiency-note">حوالي 5,000 عملية جمع / ثانية</p>
+                </div>
+                <div class="comp-card gen2">
+                    <h4>حواسيب الترانزستور</h4>
+                    <div class="power-bar">
+                        <div class="power-fill" style="width: 25%; background: var(--gen2);"></div>
+                    </div>
+                    <div style="font-size: 1.4rem; font-weight: 800; color: var(--gen2);">أقل بكثير</div>
+                    <p class="efficiency-note">تحسن بمئات المرات في الكفاءة</p>
+                </div>
+                <div class="comp-card gen3">
+                    <h4>الدوائر المتكاملة</h4>
+                    <div class="power-bar">
+                        <div class="power-fill" style="width: 8%; background: var(--gen3);"></div>
+                    </div>
+                    <div style="font-size: 1.4rem; font-weight: 800; color: var(--gen3);">تحسين أكبر</div>
+                    <p class="efficiency-note">حجم أصغر وطاقة أقل لكل عملية</p>
+                </div>
+                <div class="comp-card gen4">
+                    <h4>هاتف ذكي حديث</h4>
+                    <div class="power-bar">
+                        <div class="power-fill" style="width: 1%; background: var(--gen4);"></div>
+                    </div>
+                    <div style="font-size: 1.4rem; font-weight: 800; color: var(--gen4);">~2–5 واط</div>
+                    <p class="efficiency-note">مليارات العمليات / ثانية</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section id="comparison">
+            <h2><span class="icon">📊</span> جدول مقارنة الأجيال</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الجيل</th>
+                            <th>الفترة الزمنية</th>
+                            <th>التقنية الأساسية</th>
+                            <th>استهلاك الطاقة</th>
+                            <th>الحجم التقريبي</th>
+                            <th>الموثوقية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--gen1);">الأول</strong></td>
+                            <td>1940 – منتصف 1950</td>
+                            <td>صمامات مفرغة</td>
+                            <td>مرتفع جداً (150 كيلوواط)</td>
+                            <td>حجم غرفة</td>
+                            <td>منخفضة (أعطال متكررة)</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--gen2);">الثاني</strong></td>
+                            <td>منتصف 1950 – منتصف 1960</td>
+                            <td>ترانزستورات</td>
+                            <td>أقل بكثير</td>
+                            <td>خزائن كبيرة</td>
+                            <td>أعلى بكثير</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--gen3);">الثالث</strong></td>
+                            <td>منتصف 1960 – أوائل 1970</td>
+                            <td>دوائر متكاملة</td>
+                            <td>منخفض نسبياً</td>
+                            <td>حجم مكتب</td>
+                            <td>عالية</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--gen4);">الرابع</strong></td>
+                            <td>1971 – حتى اليوم</td>
+                            <td>معالجات دقيقة (VLSI)</td>
+                            <td>منخفض جداً (واطات قليلة)</td>
+                            <td>جيب / راحة اليد</td>
+                            <td>عالية جداً</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion">
+            <h2><span class="icon">🎯</span> الخلاصة</h2>
+            <div class="intro-card">
+                <p>
+                    من حاسوب ENIAC الذي كان يستهلك طاقة كافية لإنارة حي سكني كامل، إلى الهواتف الذكية التي تعمل ببطارية صغيرة لساعات طويلة — 
+                    شهدت كفاءة الطاقة في الحوسبة تحسناً بمليارات المرات خلال أقل من 80 عاماً.
+                </p>
+                <p>
+                    هذا التحسن المستمر في الكفاءة هو ما سمح بظهور الحواسيب الشخصية، ثم الأجهزة المحمولة، والآن إنترنت الأشياء والذكاء الاصطناعي المدمج في الأجهزة اليومية.
+                </p>
+                <p>
+                    <strong>الرسالة الأساسية:</strong> كل جيل جديد من تقنيات التبديل الإلكترونية (Switching Technology) لم يجعل الحواسيب أسرع وأصغر فحسب، 
+                    بل جعلها أيضاً أكثر كفاءة في استخدام الطاقة بمراحل، مما فتح أبواباً جديدة لتطبيقات لم تكن ممكنة من قبل.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>مشروع عملي — مادة البرمجة والذكاء الاصطناعي</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">تصميم صفحة ويب توضيحية لمراحل تطور الحواسيب وكفاءة الطاقة</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Highlight active nav on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
